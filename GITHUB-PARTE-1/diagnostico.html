@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico La Varada</title>
+<body style="font:16px system-ui;padding:16px;max-width:640px;margin:auto">
+<h2>Diagnóstico de La Varada</h2><div id="r">Comprobando…</div>
+<script type="module">
+const r=document.getElementById('r');const l=[];const p=(ok,t)=>{l.push('<p>'+(ok?'✅ ':'❌ ')+t+'</p>');r.innerHTML=l.join('')};
+try{const c=await import('/js/config.js');const u=c.CONFIG.urlBackend;p(!!u&&/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u),'Dirección de Apps Script: '+(u?u.slice(0,45)+'…'+u.slice(-12):'VACÍA'));
+ try{const x=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'publico.obtener',datos:{}})});const j=await x.json();p(j.ok,'Respuesta de Apps Script: '+(j.ok?'correcta':JSON.stringify(j.error||j).slice(0,200)))}catch(e){p(false,'No se puede hablar con Apps Script: '+e.message+' (revisa Implementar › Nueva versión y que el acceso sea «Cualquier usuario»)')}}
+catch(e){p(false,'js/config.js tiene un error: '+e.message+' (suele ser una comilla que falta)')}
+try{await import('/js/public/app.js');p(true,'El programa de la app carga bien')}catch(e){p(false,'La app no carga: '+e.message)}
+p(true,'Versión de la app: '+(await import('/js/shared/version.js')).VERSION);
+</script>
